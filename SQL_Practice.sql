@@ -342,3 +342,100 @@ FROM products;
 --Get the last 3 characters from category
 SELECT RIGHT(category, 3) AS last_3_char
 FROM products;
+
+
+--NOW() :- Get current date and time
+SELECT NOW() AS current_dateNtime;
+
+
+--CURRENT_DATE :- Get current date
+SELECT CURRENT_DATE AS today_date;
+
+SELECT added_date, CURRENT_DATE, (CURRENT_DATE - added_date) AS days_difference
+FROM products;
+
+
+--EXTRACT() :- Extract parts of a date
+--Extract the year, month and day from the added_date column
+SELECT product_name,
+		EXTRACT(YEAR FROM added_date) AS year_added,
+		EXTRACT(MONTH FROM added_date) AS month_added,
+		EXTRACT(DAY FROM added_date) AS day_added
+FROM products;
+
+
+--AGE() :- Calculate age between dates
+--Calculate the time difference between added_date and today's date
+SELECT product_name,
+		AGE(CURRENT_DATE, added_date) AS time_since_added
+FROM products;
+
+
+--TO_CHAR() :- Format dates and Strings
+--Format added_date in a custom format(DD-MM-YYYY)
+SELECT product_name,
+		TO_CHAR(added_date, 'DD-MM-YYYY') AS formatted_date,
+--		TO_CHAR(added_date, 'DD-Mon-YYYY') AS formatted1_date,
+--		TO_CHAR(added_date, 'DD-MM-YY') AS formatted2_date,
+--		TO_CHAR(added_date, 'DD-Mon-YY') AS formatted3_date,
+--		TO_CHAR(added_date, 'DD-Month-YYYY') AS formatted4_date,
+--		TO_CHAR(added_date, 'DD-Month-YY') AS formatted5_date,
+		TO_CHAR(added_date, 'MM-DD-YYYY') AS formatted6_date
+FROM products;
+
+
+--DATE_PART() :- Get specific date part
+--Extract the day of the week
+SELECT product_name, added_date,
+		DATE_PART('dow', added_date) day_of_week,
+		DATE_PART('year', added_date) year_added,
+		DATE_PART('month', added_date) month_added,
+		DATE_PART('day', added_date) day_added
+FROM products;
+
+
+--DATE_TRUNC() :- Truncate date to precision
+--Truncate added date to the start of the month
+SELECT product_name, added_date,
+		DATE_TRUNC('month', added_date) AS month_start,
+		DATE_TRUNC('week', added_date) AS week_start,
+		DATE_PART('isodow', added_date) AS day_of_week
+FROM products;
+
+
+--INTERVAL :- Add or subtract time intervals
+--Add 6 months to added date
+SELECT product_name, added_date,
+		added_date + INTERVAL '6 days' AS new_date,
+		added_date + INTERVAL '6 months' AS new_date1
+FROM products;
+
+
+--CURRENT_TIME() :- Get current time
+--Retrieve only the current time
+SELECT CURRENT_TIME AS current_time1;
+
+
+--TO_DATE() :- Convert string to date 
+--Convert a string to date format
+SELECT TO_DATE('28-11-2024', 'DD-MM-YYYY') AS converted_date;
+
+
+/* CASE Function :- Categorizing based on conditions
+	We will categorize products into price ranges
+
+	Expensive if the price is >= 50000
+	Moderate if the price is between 10000 and 49999
+	Affordable if the price is less than 10000
+*/
+SELECT product_name, price,
+		CASE
+			WHEN price >= 50000 THEN 'Expensive'
+			WHEN price BETWEEN 10000 AND 49999 THEN 'Moderate'
+			ELSE 'Affordable'
+		END AS price_category
+FROM products;
+
+
+
+
